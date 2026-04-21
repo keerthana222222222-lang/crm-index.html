@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini CRM</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 20px;
+      background: #f4f6f9;
+    }
+    h2 {
+      color: #333;
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      margin-top: 10px;
+      border-radius: 8px;
+      box-shadow: 0px 0px 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+<h1>Mini CRM (Vtiger-like)</h1>
+
+<!-- Add Contact -->
+<div class="card">
+  <h2>Add Contact</h2>
+  <input type="text" id="name" placeholder="Name">
+  <input type="email" id="email" placeholder="Email">
+  <button onclick="addContact()">Add Contact</button>
+</div>
+
+<!-- Upload File -->
+<div class="card">
+  <h2>Upload File</h2>
+  <input type="file" id="fileInput">
+  <button onclick="uploadFile()">Upload</button>
+  <p id="fileName"></p>
+</div>
+
+<!-- Contact List -->
+<div class="card">
+  <h2>Contacts</h2>
+  <ul id="contactList"></ul>
+</div>
+
+<script>
+let contacts = JSON.parse(localStorage.getItem("contacts")) || [];
+
+// Add Contact
+function addContact() {
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+
+  if (!name || !email) {
+    alert("Please enter all fields");
+    return;
+  }
+
+  contacts.push({ name, email });
+  localStorage.setItem("contacts", JSON.stringify(contacts));
+  loadContacts();
+}
+
+// Load Contacts
+function loadContacts() {
+  const list = document.getElementById("contactList");
+  list.innerHTML = "";
+
+  contacts.forEach(c => {
+    const li = document.createElement("li");
+    li.textContent = c.name + " - " + c.email;
+    list.appendChild(li);
+  });
+}
+
+// File Upload (Preview only)
+function uploadFile() {
+  const file = document.getElementById("fileInput").files[0];
+  if (!file) {
+    alert("Please select a file");
+    return;
+  }
+
+  document.getElementById("fileName").innerText =
+    "Uploaded: " + file.name + " (stored locally)";
+}
+
+loadContacts();
+</script>
+
+</body>
+</html>
